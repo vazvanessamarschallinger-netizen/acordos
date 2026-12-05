@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa dos Acordos Previdenciários</title>
+<meta name="description" content="Mapa interativo e atualizado dos países com acordo de previdência com o Brasil: data de vigência, benefícios cobertos e como somar ao INSS o tempo trabalhado no exterior.">
+<meta name="theme-color" content="#0f4747">
+<link rel="canonical" href="https://acordos.vanessavazadv.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://acordos.vanessavazadv.com.br/">
+<meta property="og:title" content="Mapa dos acordos de previdência do Brasil">
+<meta property="og:description" content="Veja os 29 países com acordo em vigor e o que vale em cada um. Vanessa Vaz Marschallinger, Direito Previdenciário Internacional.">
+<meta property="og:image" content="https://acordos.vanessavazadv.com.br/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4747'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23b8962e' stroke-width='2.4'/%3E%3Cpath d='M7 16h18M16 7c-4 5-4 13 0 18M16 7c4 5 4 13 0 18' fill='none' stroke='%23b8962e' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-work: um serviço público de informação feito pelo escritório, calmo e exato
+   IDEA a prancha de um atlas: mapa grande, legenda ao lado, verbete do país escolhido
+   PICTURE mapa-múndi clicável, países com acordo em verde-petróleo, o escolhido em dourado
+   COLOUR branco, verde-petróleo #1A6B6B dominante, dourado #B8962E como destaque, terra neutra
+   TYPE Lora 600 para títulos + Source Sans 3 para texto
+   LAYOUT faixa de título com legenda; mapa 2/3 + verbete 1/3; no celular: título, mapa, verbete */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1716);--ink:light-dark(#12302e,#e4eeec);--mute:light-dark(#4b6462,#9db3b0);--teal:light-dark(#1a6b6b,#2f9a92);--deep:light-dark(#0f4747,#0a2524);--gold:light-dark(#b8962e,#d6b65c);--sea:light-dark(#eef4f3,#102120);--land:light-dark(#d2dbd9,#2a3a38);--sign:light-dark(#e6d6a6,#6d5e2e);--line:light-dark(#dce6e4,#23403d);--card:light-dark(#f5f9f8,#112321)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#f3f8f7}
+.top{padding-block:clamp(22px,3vw,38px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.brand{font-size:15px;color:#bcd3d0;margin:0 0 14px}
+.brand b{color:#fff;font-weight:600}
+.top h1{font-size:clamp(30px,3.7vw,46px)}
+.lede{margin:12px 0 0;max-width:62ch;color:#d5e5e2}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:16px}
+.legend li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid #2a5e5c;padding-bottom:6px}
+.legend b{font-variant-numeric:tabular-nums;font-size:18px}
+.sw{width:22px;height:16px;border-radius:3px;background:var(--c);border:1px solid #ffffff40}
+.sw.h{background:repeating-linear-gradient(135deg,#c9d6d4 0 3px,#2f8f88 3px 5px)}
+.upd{font-size:14px;color:#a9c4c0;margin:10px 0 0}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}.legend{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 18px;font-size:15px}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <p class="brand"><a href="https://vanessavazadv.com.br" style="text-decoration:none"><b>Vanessa Vaz Marschallinger</b></a> · Advocacia Previdenciária Internacional · <a href="https://vanessavazadv.com.br" style="color:#e3c66f">voltar ao site</a></p>
+      <h1>O Brasil tem acordo de previdência em vigor com <span class="n" id="hN">29</span> países</h1>
+      <p class="lede">Nesses países, o tempo trabalhado lá fora pode ser somado ao tempo no INSS para você se aposentar ou deixar pensão. Toque em um país para ver o que vale para ele.</p>
+      <p class="upd">Atualizado em dezembro de 2026, com base no Ministério da Previdência Social, no INSS e nos decretos de promulgação.</p>
+    </div>
+    <ul class="legend" id="legend">
+      <li><span class="sw" style="--c:#2f9a92"></span>Acordo em vigor<b id="cV">29</b></li>
+      <li><span class="sw" style="--c:#e3c66f"></span>Assinado, ainda não vigente<b id="cA">3</b></li>
+      <li><span class="sw h"></span>Em negociação<b id="cN">3</b></li>
+      <li><span class="sw" style="--c:#c9d6d4"></span>Sem acordo<b></b></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+.atlas{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:clamp(18px,2.6vw,32px);align-items:start}
+.mapcol{position:sticky;top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.tabs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600;font-size:16px}
+.tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.hint{margin-left:auto;color:var(--mute);font-size:15px}
+.fig{position:relative;aspect-ratio:1000/520;background:var(--sea);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.fig path{fill:var(--land);stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill .2s}
+.fig path.v{fill:var(--teal);cursor:pointer}
+.fig path.a{fill:var(--sign);cursor:pointer}
+.fig path.n{fill:url(#hatch);cursor:pointer}
+.fig path.br{fill:var(--deep);stroke:var(--gold);stroke-width:1.2;cursor:pointer}
+.fig path.o{cursor:pointer}
+.fig path:hover{filter:brightness(1.08)}
+.fig path.sel{fill:var(--gold);stroke:var(--ink);stroke-width:1.4}
+.fig circle{stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer}
+.fig circle.v{fill:var(--teal)}.fig circle.a{fill:var(--sign);stroke:var(--gold)}.fig circle.sel{fill:var(--gold);stroke:var(--ink);stroke-width:2}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.3;padding:6px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));opacity:0;transition:opacity .12s}
+.tip small{display:block;opacity:.8}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:clamp(18px,2.2vw,26px)}
+.pill{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--teal);color:#fff;margin-bottom:10px}
+.pill.a{background:var(--gold);color:#1d1606}.pill.n,.pill.o{background:var(--land);color:var(--ink)}.pill.br{background:var(--deep);color:#fff}
+.panel h2{font-size:clamp(28px,3vw,36px);margin-bottom:10px}
+.panel p{margin:0 0 12px}
+.panel dl{margin:14px 0;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);border-top:1px solid var(--line)}
+.panel dt,.panel dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.panel dt{color:var(--mute);padding-right:12px}
+.panel dd .nw{white-space:nowrap}
+.note{font-size:16px;color:var(--mute)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700}
+.cta:hover{background:var(--deep)}
+@media(max-width:860px){.atlas{grid-template-columns:minmax(0,1fr)}.mapcol{position:static}.hint{display:none}}
+@media(max-width:600px){.tabs{gap:4px}.tabs button{padding:8px 11px;font-size:15px}}
+@media(max-width:420px){.panel dl{grid-template-columns:minmax(0,1fr)}.panel dt{border-bottom:0;padding-bottom:0}}
+</style>
+<main class="band" style="padding-bottom:20px">
+  <div class="wrap atlas">
+    <div class="mapcol">
+      <div class="tabs" role="group" aria-label="Região do mapa">
+        <button data-r="mundo" aria-pressed="true">Mundo</button>
+        <button data-r="europa" aria-pressed="false">Europa</button>
+        <button data-r="americas" aria-pressed="false">Américas</button>
+        <button data-r="africa" aria-pressed="false">África e Ásia</button>
+        <span class="hint">Passe o mouse ou clique em um país</span>
+      </div>
+      <div class="fig" id="fig">
+        <svg id="map" viewBox="0 0 1000 520" role="img" aria-label="Mapa-múndi com os países que têm acordo previdenciário com o Brasil"></svg>
+        <div class="load" id="load">Carregando o mapa…</div>
+        <div class="tip" id="tip"></div>
+      </div>
+    </div>
+    <article class="panel" id="panel" aria-live="polite">
+      <span class="pill">Acordo em vigor</span>
+      <h2>Áustria</h2>
+      <p>Os períodos de contribuição na Áustria e no Brasil podem ser somados para cumprir os requisitos de aposentadoria e pensão.</p>
+    </article>
+  </div>
+</main>
+
+<style>
+.list h2{font-size:clamp(26px,2.8vw,34px)}
+.lhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.search{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--mute);width:min(100%,320px)}
+.search input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;padding:10px 12px;min-height:44px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 28px}
+.groups h3{font-size:19px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 11px;min-height:40px;cursor:pointer;font-size:16px;text-align:left;display:inline-flex;gap:8px;align-items:center}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.chip.a i{background:var(--gold)}.chip.n i{background:repeating-linear-gradient(135deg,var(--land) 0 2px,var(--teal) 2px 4px)}.chip.o i{background:var(--land)}
+.chip:hover,.chip.sel{border-color:var(--teal);background:var(--card)}
+.chip.sel{box-shadow:inset 0 0 0 1px var(--teal)}
+.empty{color:var(--mute)}
+</style>
+<section class="band list" style="padding-top:20px">
+  <div class="wrap">
+    <div class="lhead">
+      <h2>Todos os países com acordo</h2>
+      <label class="search" for="q">Buscar país
+        <input id="q" type="search" placeholder="Ex.: Portugal, Japão, Irlanda" autocomplete="off">
+      </label>
+    </div>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--card);border-block:1px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.how h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px}
+.steps .k{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.ex{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.4vw,28px)}
+.ex h3{font-size:22px;margin-bottom:6px}
+.ex .sm{font-size:14px;color:var(--mute);margin:0 0 16px}
+.bars{position:relative;display:grid;gap:12px;padding-top:6px;font-size:16px}
+.mark{left:calc(7.2em + 10px + (100% - 7.2em - 4.2em - 20px) * .75)}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:16px}
+.row .t{height:26px;background:var(--line);border-radius:4px;position:relative;overflow:visible}
+.row .f{height:100%;border-radius:4px;background:var(--teal)}
+.row .f.g{background:var(--gold)}
+.row .f.s{background:linear-gradient(90deg,var(--teal) 0 56.25%,var(--gold) 56.25% 100%)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.mark{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px dashed var(--ink)}
+.mlab{font-size:14px;color:var(--mute);margin:12px 0 0;display:flex;gap:8px;align-items:center}
+.mlab::before{content:"";width:16px;border-top:2px dashed var(--ink)}
+.res{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
+@media(max-width:760px){.how .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how">
+  <div class="wrap">
+    <div>
+      <h2>O acordo soma o tempo de dois países, e cada um paga a sua parte</h2>
+      <ol class="steps">
+        <li><span class="k">1</span><div><b>Totalização</b>Os períodos de contribuição no Brasil e no outro país são somados para cumprir carência e tempo mínimo, desde que não sejam períodos simultâneos.</div></li>
+        <li><span class="k">2</span><div><b>Pagamento proporcional</b>O INSS calcula o benefício como se todo o tempo fosse no Brasil e paga a fração correspondente ao tempo cumprido aqui. O outro país faz o mesmo com o tempo de lá.</div></li>
+        <li><span class="k">3</span><div><b>Deslocamento temporário</b>Quem é enviado pela empresa para trabalhar um período no outro país pode continuar contribuindo só no país de origem, pelo prazo que cada acordo fixa.</div></li>
+        <li><span class="k">4</span><div><b>Onde pedir</b>Em geral, o pedido feito no país onde você mora é encaminhado ao outro país pelos organismos de ligação. No Brasil, sete agências do INSS especializadas em acordos internacionais cuidam disso.</div></li>
+      </ol>
+    </div>
+    <div class="ex">
+      <h3>Ana, 62 anos: 9 anos no Brasil e 7 na Áustria</h3>
+      <p class="sm">Exemplo ilustrativo, com a carência de 15 anos da aposentadoria por idade da mulher no INSS.</p>
+      <div class="bars" id="bars">
+        <div class="row"><span>Brasil</span><span class="t"><span class="f" style="display:block;width:45%"></span></span><span class="v">9 anos</span></div>
+        <div class="row"><span>Áustria</span><span class="t"><span class="f g" style="display:block;width:35%"></span></span><span class="v">7 anos</span></div>
+        <div class="row"><span>Com o acordo</span><span class="t"><span class="f s" style="display:block;width:80%"></span></span><span class="v">16 anos</span></div>
+        <span class="mark" id="mark"></span>
+      </div>
+      <p class="mlab">15 anos de carência exigidos pelo INSS</p>
+      <p class="res">Sozinho, nenhum dos períodos alcança os 15 anos. Somados, alcançam. O INSS então paga <b>9/16 (cerca de 56%)</b> do benefício calculado, e a Áustria paga a parte dela pelas regras austríacas.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.noag .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px)}
+.noag h2{font-size:clamp(28px,3.2vw,40px)}
+.noag ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.noag li{padding-left:22px;position:relative}
+.noag li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+@media(max-width:760px){.noag .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band noag">
+  <div class="wrap">
+    <div>
+      <h2>Morou em país sem acordo? O tempo lá não entra na conta do INSS, mas ainda dá para planejar</h2>
+    </div>
+    <ul>
+      <li>Brasileiros que moram no exterior podem contribuir ao INSS como segurados facultativos. Isso mantém a qualidade de segurado e segue somando carência para a aposentadoria no Brasil.</li>
+      <li>O valor e a frequência da contribuição devem sair de um cálculo, para não pagar a mais sem retorno nem ficar abaixo do necessário.</li>
+      <li>Antes de qualquer pedido, vale conferir o CNIS: períodos antigos trabalhados no Brasil costumam faltar e precisam ser corrigidos.</li>
+      <li>Se o país assinar um acordo no futuro, o tempo já trabalhado lá, em geral, passa a contar, mas os pagamentos não retroagem a antes da entrada em vigor.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.close{background:var(--teal);color:#fff}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.close h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:12px}
+.close p{margin:0;color:#e2f0ee}
+.contact{display:grid;gap:10px;justify-items:start}
+.wa{display:inline-flex;align-items:center;min-height:50px;padding:12px 22px;border-radius:8px;background:#fff;color:#0f4747;font-weight:700;text-decoration:none;font-size:18px}
+.wa:hover{background:#f3e7c2}
+.contact span{color:#e2f0ee;font-size:16px}
+footer{font-size:14px;color:var(--mute)}
+footer p{margin:0 0 8px;max-width:110ch}
+@media(max-width:760px){.close .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band close">
+  <div class="wrap">
+    <div>
+      <h2>Consulta de contato gratuita</h2>
+      <p>Conte em quais países você trabalhou. Na primeira conversa você recebe uma orientação inicial sobre quais acordos se aplicam ao seu caso e o que vale a pena fazer agora, com atendimento on-line para brasileiros no mundo todo.</p>
+    </div>
+    <div class="contact">
+      <a class="wa" id="wa" href="https://wa.me/436704071939?text=Ol%C3%A1%2C%20Vanessa!%20Vi%20o%20mapa%20dos%20acordos%20previdenci%C3%A1rios%20e%20quero%20falar%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+      <span>WhatsApp +43 670 407 1939</span>
+      <span>Instagram @vanessa_marschallinger · <a href="https://vanessavazadv.com.br/blog" target="_blank" rel="noopener">vanessavazadv.com.br</a></span>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>Vanessa Vaz Marschallinger</b> · Advogada · OAB/RJ 264.772 · Direito Previdenciário Internacional · Escritórios na Áustria e no Rio de Janeiro</p>
+    <p>Fontes: Ministério da Previdência Social (página de acordos internacionais em vigor), Portaria PRES/INSS nº 1.275/2021 com anexos atualizados em agosto de 2025, decretos de promulgação de cada acordo e notícias oficiais do Ministério sobre acordos assinados e em negociação. As datas são as de entrada em vigor informadas pelo Ministério ou pelo decreto. Os benefícios listados são os que o INSS indica para cada acordo.</p>
+    <p>Conteúdo informativo. Cada acordo tem regras próprias e a aplicação depende da análise do caso concreto.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const slug = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+const B3 = 'Aposentadoria por idade, aposentadoria por incapacidade permanente e pensão por morte';
+const BM = 'Aposentadoria por idade e por incapacidade permanente, pensão por morte e auxílio por incapacidade temporária';
+const BI = 'Aposentadoria por idade e por incapacidade permanente, pensão por morte e benefícios por acidente de trabalho ou doença profissional';
+const NI = 'A Convenção Ibero-Americana permite somar períodos cumpridos em vários países que a aplicam, não só em dois.';
+const NM = 'O Acordo do Mercosul e a Convenção Ibero-Americana permitem somar períodos cumpridos em mais de um país do bloco.';
+const MERC = {t:['Mercosul','Ibero-Americano'], d:'01/06/2005', lei:'Decreto nº 5.722/2006 (Mercosul)', b:BM, ol:'Florianópolis', x:NM};
+const IB = (o) => Object.assign({t:['Ibero-Americano'], d:'19/05/2011', dl:'Convenção em vigor para o Brasil desde', lei:'Convenção Multilateral Ibero-Americana de Segurança Social', b:BI, ol:'Curitiba', x:NI}, o);
+
+// r: eu europa · am américas · af áfrica · as ásia | s: v vigor · a assinado · n negociação · br brasil
+const A = {
+  '276':{n:'Alemanha',r:'eu',s:'v',t:['Bilateral'],d:'01/05/2013',lei:'Decreto nº 8.000/2013',b:'Aposentadoria por idade, por tempo de contribuição, especial e por incapacidade permanente; pensão por morte',ol:'Florianópolis'},
+  '040':{n:'Áustria',r:'eu',s:'v',t:['Bilateral'],d:'01/03/2026',lei:'Decreto nº 12.952/2026',b:B3,rp:1,x:'Quem é enviado temporariamente para trabalhar no outro país pode continuar contribuindo só no país de origem por até 60 meses.'},
+  '056':{n:'Bélgica',r:'eu',s:'v',t:['Bilateral'],d:'01/12/2014',lei:'Decreto nº 8.405/2015',b:B3,ol:'Rio de Janeiro'},
+  '100':{n:'Bulgária',r:'eu',s:'v',t:['Bilateral'],d:'01/01/2025',lei:'Decreto nº 12.498/2025',b:B3,rp:1,ol:'Rio de Janeiro'},
+  '724':{n:'Espanha',r:'eu',s:'v',t:['Bilateral','Ibero-Americano'],d:'01/12/1995',lei:'Decretos nº 1.689/1995 e nº 9.567/2018',b:'Aposentadoria por idade, por tempo de contribuição e por incapacidade permanente; pensão por morte; auxílio por incapacidade temporária; auxílio-acidente; salário-maternidade; salário-família',ol:'Brasília',x:'O convênio foi revisado por um acordo complementar em vigor desde 01/03/2018. Também se aplica a Convenção Ibero-Americana.'},
+  '250':{n:'França',r:'eu',s:'v',t:['Bilateral'],d:'01/09/2014',lei:'Decreto nº 8.300/2014',b:'Aposentadoria por idade e por incapacidade permanente; pensão por morte; auxílio por incapacidade temporária; salário-maternidade',ol:'Rio de Janeiro'},
+  '300':{n:'Grécia',r:'eu',s:'v',t:['Bilateral'],d:'01/09/1990',lei:'Decreto nº 99.088/1990',b:'Aposentadoria por idade, por tempo de contribuição e por incapacidade permanente; pensão por morte; auxílio por incapacidade temporária; auxílio-acidente; salário-maternidade',ol:'Brasília'},
+  '380':{n:'Itália',r:'eu',s:'v',t:['Bilateral'],d:'05/08/1977',lei:'Decretos nº 57.759/1966 e nº 80.138/1977',b:'Aposentadoria por idade e por incapacidade permanente; pensão por morte; auxílio por incapacidade temporária; salário-maternidade',ol:'Belo Horizonte',x:'A base é o Acordo de Migração de 1960 com o Protocolo Adicional, em vigor desde 05/08/1977.'},
+  '442':{n:'Luxemburgo',r:'eu',s:'v',t:['Bilateral'],d:'01/04/2018',lei:'Decreto nº 9.564/2018',b:B3,ol:'Brasília',x:'O acordo atual substituiu o de 1967.'},
+  '620':{n:'Portugal',r:'eu',s:'v',t:['Bilateral','Ibero-Americano'],d:'25/03/1995',lei:'Decretos nº 1.457/1995 e nº 7.999/2013',b:'Aposentadoria por idade, por tempo de contribuição e por incapacidade permanente; pensão por morte; auxílio por incapacidade temporária; salário-maternidade; salário-família',ol:'São Paulo',x:'O Acordo Adicional está em vigor desde 01/05/2013. Também se aplica a Convenção Ibero-Americana.'},
+  '203':{n:'República Tcheca',r:'eu',s:'v',t:['Bilateral'],d:'01/11/2024',lei:'Decreto nº 12.497/2025',b:B3,rp:1,ol:'Rio de Janeiro'},
+  '756':{n:'Suíça',r:'eu',s:'v',t:['Bilateral'],d:'01/10/2019',lei:'Decreto nº 10.038/2019',b:B3,ol:'Recife'},
+  '124':{n:'Canadá',r:'am',s:'v',t:['Bilateral'],d:'01/08/2014',lei:'Decreto nº 8.288/2014',b:B3,ol:'Brasília',x:'Quebec tem acordo próprio com o Brasil, em vigor desde 01/10/2016 (Decreto nº 10.061/2019), para o regime de previdência da província, com os mesmos três benefícios.'},
+  '840':{n:'Estados Unidos',r:'am',s:'v',t:['Bilateral'],d:'01/10/2018',lei:'Decreto nº 9.422/2018',b:B3,ol:'Belo Horizonte'},
+  '032':Object.assign({n:'Argentina',r:'am',s:'v'},MERC),
+  '600':Object.assign({n:'Paraguai',r:'am',s:'v'},MERC),
+  '858':Object.assign({n:'Uruguai',r:'am',s:'v'},MERC),
+  '152':{n:'Chile',r:'am',s:'v',t:['Bilateral','Ibero-Americano'],d:'01/09/2009',lei:'Decreto nº 7.281/2010',b:B3,ol:'Recife',x:'O acordo atual substituiu o de 1993. Também se aplica a Convenção Ibero-Americana.'},
+  '068':IB({n:'Bolívia',r:'am',s:'v'}),
+  '218':IB({n:'Equador',r:'am',s:'v'}),
+  '604':IB({n:'Peru',r:'am',s:'v'}),
+  '170':IB({n:'Colômbia',r:'am',s:'v',x:'A Colômbia aplica a Convenção desde 01/08/2023. '+NI}),
+  '222':IB({n:'El Salvador',r:'am',s:'v'}),
+  '214':IB({n:'República Dominicana',r:'am',s:'v',x:'A República Dominicana aplica a Convenção desde 2020. '+NI}),
+  '132':{n:'Cabo Verde',r:'af',s:'v',t:['Bilateral'],d:'1979',dl:'Em vigor desde',lei:'Troca de notas de 1979, que estende aos cabo-verdianos as regras do acordo Brasil–Portugal',b:'Aposentadoria por idade, por tempo de contribuição e por incapacidade permanente; pensão por morte; auxílio por incapacidade temporária; salário-maternidade; salário-família',ol:'São Paulo',x:'Um novo acordo bilateral foi assinado em 04/02/2026 e ainda depende de ratificação.'},
+  '508':{n:'Moçambique',r:'af',s:'v',t:['Bilateral'],d:'01/11/2023',lei:'Decreto nº 11.857/2023',b:BM,rp:1,ol:'Curitiba'},
+  '356':{n:'Índia',r:'as',s:'v',t:['Bilateral'],d:'01/01/2024',lei:'Decreto nº 11.916/2024',b:B3,ol:'Florianópolis'},
+  '392':{n:'Japão',r:'as',s:'v',t:['Bilateral'],d:'01/03/2012',lei:'Decreto nº 7.702/2012',b:B3,ol:'São Paulo'},
+  '410':{n:'Coreia do Sul',r:'as',s:'v',t:['Bilateral'],d:'01/11/2015',lei:'Decreto nº 9.751/2019',b:B3,rp:1,ol:'Curitiba'},
+  '752':{n:'Suécia',r:'eu',s:'a',x:'O acordo foi assinado em Estocolmo em 11/06/2026. Ainda depende de aprovação do Congresso Nacional e de ratificação; até lá, o tempo na Suécia não é somado.'},
+  '376':{n:'Israel',r:'as',s:'a',x:'O acordo foi assinado em 2018 e ainda não concluiu a tramitação para entrar em vigor.'},
+  '678':{n:'São Tomé e Príncipe',r:'af',s:'a',x:'O país está coberto pela Convenção Multilateral de Segurança Social da CPLP, assinada em 2015. Em agosto de 2026 o texto foi aprovado na Comissão de Relações Exteriores do Senado; a convenção ainda não está em vigor para o Brasil.'},
+  '036':{n:'Austrália',r:'as',s:'n'},
+  '578':{n:'Noruega',r:'eu',s:'n'},
+  '616':{n:'Polônia',r:'eu',s:'n'},
+  '076':{n:'Brasil',r:'am',s:'br'}
+};
+const ST = {v:'Acordo em vigor', a:'Assinado, ainda não está em vigor', n:'Em negociação', o:'Sem acordo com o Brasil', br:'Ponto de partida'};
+const RG = {eu:'europa', am:'americas', af:'africa', as:'africa'};
+const GN = {eu:'Europa', am:'Américas', af:'África', as:'Ásia'};
+const ids = Object.keys(A);
+const cnt = s => ids.filter(i => A[i].s === s).length;
+$('#hN').textContent = cnt('v'); $('#cV').textContent = cnt('v'); $('#cA').textContent = cnt('a'); $('#cN').textContent = cnt('n');
+
+const svg = $('#map'), fig = $('#fig'), tip = $('#tip'), panel = $('#panel');
+let G = null, NAMES = {}, cur = [0,0,1000,520], region = 'mundo', selId = null, marks = [], anim = 0;
+const AR = 1000/520;
+const nameOf = id => (A[id] && A[id].n) || NAMES[id] || 'País';
+const stOf = id => A[id] ? A[id].s : 'o';
+const waLink = n => 'https://wa.me/436704071939?text=' + encodeURIComponent('Olá, Vanessa! Vi o mapa dos acordos previdenciários e quero falar sobre o meu caso envolvendo ' + n + '.');
+
+function fit(b){let [x,y,w,h]=b;const p=Math.max(w,h)*0.04;x-=p;y-=p;w+=2*p;h+=2*p;if(w/h<AR){const nw=h*AR;x-=(nw-w)/2;w=nw}else{const nh=w/AR;y-=(nh-h)/2;h=nh}return [x,y,w,h]}
+function setVB(v){cur=v;svg.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));placeMarks()}
+function zoomTo(r){
+  region=r;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===r)));
+  if(!G) return;
+  const to = r==='mundo'?[0,0,1000,520]:fit(G.regions[r]), from = cur.slice();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cancelAnimationFrame(anim);
+  if(reduce){setVB(to);return}
+  const t0 = performance.now(), D = 520;
+  const step = t => {const k=Math.min(1,(t-t0)/D), e=k<.5?2*k*k:1-((-2*k+2)**2)/2;setVB(from.map((f,i)=>f+(to[i]-f)*e));if(k<1)anim=requestAnimationFrame(step)};
+  anim = requestAnimationFrame(step);
+}
+function placeMarks(){
+  const k = svg.getBoundingClientRect().width / cur[2] || 1;
+  const pt = svg.querySelector('#hatch'); if(pt){const u=(6/k).toFixed(3);pt.setAttribute('width',u);pt.setAttribute('height',u);pt.querySelector('line').style.strokeWidth=(2.2/k).toFixed(3)+'px'}
+  for(const m of marks){const show = Math.max(m.w,m.h)*k < 9;m.el.style.display=show?'':'none';m.el.setAttribute('r',(5.5/k).toFixed(3))}
+}
+
+function render(){
+  const defs = '<defs><pattern id="hatch" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="100%" height="100%" style="fill:var(--land)"/><line x1="0" y1="0" x2="0" y2="100%" style="stroke:var(--teal);stroke-width:2.4px"/></pattern></defs>';
+  svg.innerHTML = defs + G.c.map(c => {
+    NAMES[c.id] = c.n;
+    const s = stOf(c.id), act = s !== 'o';
+    return '<path d="'+c.d+'" class="'+s+'" data-id="'+esc(c.id)+'"'+(act?' tabindex="0" role="button" aria-label="'+esc(nameOf(c.id)+': '+ST[s])+'"':'')+'/>';
+  }).join('') + '<g id="mk"></g>';
+  const mk = svg.querySelector('#mk'), seen = new Set();
+  svg.querySelectorAll('path.v,path.a').forEach(p => {
+    const id = p.dataset.id; if(seen.has(id)) return; seen.add(id);
+    const b = p.getBBox();
+    if(Math.max(b.width,b.height) > 14) return;
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',b.x+b.width/2); c.setAttribute('cy',b.y+b.height/2); c.setAttribute('class',stOf(id)); c.dataset.id = id;
+    mk.appendChild(c); marks.push({el:c,w:b.width,h:b.height,id});
+  });
+  $('#load').remove();
+  setVB(cur); paintSel(); renderList();
+}
+
+function paintSel(){
+  svg.querySelectorAll('.sel').forEach(e => e.classList.remove('sel'));
+  if(selId) svg.querySelectorAll('[data-id="'+selId+'"]').forEach(e => e.classList.add('sel'));
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('sel', c.dataset.id === selId));
+}
+
+function panelHTML(id){
+  const a = A[id] || {}, s = stOf(id), n = nameOf(id);
+  let h = '<span class="pill '+s+'">'+esc(ST[s])+'</span><h2>'+esc(n)+'</h2>';
+  if(s === 'v'){
+    h += '<p>Os períodos de contribuição '+(a.t.includes('Bilateral')?'nos dois países':'nos países do acordo')+' podem ser somados para cumprir os requisitos dos benefícios abaixo. Cada país paga a parte proporcional ao tempo cumprido nele.</p><dl>';
+    h += '<dt>'+esc(a.dl||'Em vigor desde')+'</dt><dd><span class="nw">'+esc(a.d)+'</span></dd>';
+    h += '<dt>Tipo de acordo</dt><dd>'+esc(a.t.map(t => t==='Bilateral'?'Bilateral':t==='Mercosul'?'Acordo Multilateral do Mercosul':'Convenção Ibero-Americana').join(' + '))+'</dd>';
+    h += '<dt>Base legal</dt><dd>'+esc(a.lei)+'</dd>';
+    h += '<dt>Benefícios</dt><dd>'+esc(a.b)+'</dd>';
+    if(a.rp) h += '<dt>Servidores públicos</dt><dd>O acordo também alcança os regimes próprios (RPPS)</dd>';
+    if(a.ol) h += '<dt>Agência do INSS</dt><dd>Atendimento de Acordos Internacionais de '+esc(a.ol)+'</dd>';
+    h += '</dl>';
+    if(a.x) h += '<p class="note">'+esc(a.x)+'</p>';
+  } else if(s === 'a'){
+    h += '<p>'+esc(a.x)+'</p><p class="note">Enquanto o acordo não vigora, vale planejar as contribuições ao INSS para não perder tempo de carência.</p>';
+  } else if(s === 'n'){
+    h += '<p>O Ministério da Previdência informou, em fevereiro de 2026, que negocia um acordo com '+esc(n==='Austrália'?'a Austrália':n==='Polônia'?'a Polônia':'a Noruega')+'. Ainda não há texto assinado.</p><p class="note">Por enquanto, o tempo trabalhado lá não é somado pelo INSS.</p>';
+  } else if(s === 'br'){
+    h += '<p>O INSS é a ponta brasileira de todos os acordos. O pedido baseado em acordo é analisado por uma das sete Agências de Atendimento de Acordos Internacionais: Belo Horizonte, Brasília, Curitiba, Florianópolis, Recife, Rio de Janeiro e São Paulo. Cada uma responde por um grupo de países.</p>';
+  } else {
+    h += '<p>Não há acordo previdenciário com o Brasil, então o tempo trabalhado neste país não é somado pelo INSS.</p><p class="note">Mesmo assim existe planejamento: contribuir ao INSS como segurado facultativo, com valor calculado, mantém a qualidade de segurado e segue somando carência.</p>';
+  }
+  h += '<a class="cta" href="'+esc(waLink(n))+'" target="_blank" rel="noopener">Falar sobre o meu caso</a>';
+  return h;
+}
+
+function select(id, opts){
+  opts = opts || {};
+  selId = id;
+  panel.innerHTML = panelHTML(id);
+  paintSel();
+  if(!opts.quiet) try{ history.replaceState(null,'','#'+slug(nameOf(id))) }catch(e){}
+  if(opts.zoom && A[id] && A[id].r && region !== RG[A[id].r]) zoomTo(RG[A[id].r]);
+  if(opts.scroll && matchMedia('(max-width:860px)').matches) fig.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function chip(id){const s=stOf(id);return '<button class="chip '+s+(id===selId?' sel':'')+'" data-id="'+esc(id)+'"><i></i>'+esc(nameOf(id))+'</button>'}
+function renderList(){
+  const q = norm($('#q').value.trim()), box = $('#groups');
+  if(q){
+    const all = Object.keys(Object.assign({}, NAMES, A)).filter(id => norm(nameOf(id)).includes(q));
+    const order = {v:0,a:1,n:2,br:3,o:4};
+    all.sort((a,b) => order[stOf(a)]-order[stOf(b)] || nameOf(a).localeCompare(nameOf(b),'pt'));
+    const seen = new Set(), uniq = all.filter(id => {const n=nameOf(id);if(seen.has(n))return false;seen.add(n);return true}).slice(0,24);
+    box.innerHTML = uniq.length ? '<div><h3>Resultado da busca</h3><div class="chips">'+uniq.map(chip).join('')+'</div></div>' : '<p class="empty">Nenhum país encontrado com esse nome.</p>';
+    return;
+  }
+  const by = r => ids.filter(i => A[i].s==='v' && A[i].r===r).sort((a,b)=>A[a].n.localeCompare(A[b].n,'pt'));
+  let h = ['eu','am','af','as'].map(r => '<div><h3>'+GN[r]+' · '+by(r).length+'</h3><div class="chips">'+by(r).map(chip).join('')+'</div></div>').join('');
+  h += '<div><h3>Assinados, ainda não vigentes</h3><div class="chips">'+ids.filter(i=>A[i].s==='a').map(chip).join('')+'</div></div>';
+  h += '<div><h3>Em negociação</h3><div class="chips">'+ids.filter(i=>A[i].s==='n').map(chip).join('')+'</div></div>';
+  box.innerHTML = h;
+}
+
+// eventos
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => zoomTo(b.dataset.r)));
+svg.addEventListener('click', e => {const t = e.target.closest('[data-id]'); if(t) select(t.dataset.id)});
+svg.addEventListener('keydown', e => {const t = e.target.closest('[data-id]'); if(t && (e.key==='Enter'||e.key===' ')){e.preventDefault();select(t.dataset.id)}});
+svg.addEventListener('pointermove', e => {
+  const t = e.target.closest('[data-id]');
+  if(e.pointerType !== 'mouse' || !t){tip.style.opacity=0;return}
+  const r = fig.getBoundingClientRect(), id = t.dataset.id;
+  tip.innerHTML = esc(nameOf(id)) + '<small>' + esc(ST[stOf(id)]) + '</small>';
+  const x = Math.min(Math.max(e.clientX - r.left, 80), r.width - 80);
+  tip.style.left = x + 'px'; tip.style.top = Math.max(e.clientY - r.top, 46) + 'px'; tip.style.opacity = 1;
+});
+svg.addEventListener('pointerleave', () => tip.style.opacity = 0);
+$('#groups').addEventListener('click', e => {const c = e.target.closest('.chip'); if(c) select(c.dataset.id, {zoom:true, scroll:true})});
+$('#q').addEventListener('input', renderList);
+new ResizeObserver(placeMarks).observe(svg);
+const h0 = decodeURIComponent(location.hash.slice(1));
+const fromHash = (h) => {h = h || decodeURIComponent(location.hash.slice(1)); if(!h) return null; return Object.keys(Object.assign({}, NAMES, A)).find(id => slug(nameOf(id)) === h) || null};
+window.addEventListener('hashchange', () => {const id = fromHash(); if(id && id !== selId) select(id, {zoom:true})});
+
+// mapa: carrega geo.json mostrando o progresso
+select('040', {quiet:true});
+renderList();
+(async () => {
+  try{
+    const res = await fetch('geo.json');
+    if(!res.ok) throw new Error(res.status);
+    const rd = res.body.getReader(), parts = []; let got = 0;
+    for(;;){const {done,value} = await rd.read(); if(done) break; parts.push(value); got += value.length; const l = $('#load'); if(l) l.textContent = 'Carregando o mapa… ' + Math.round(got/1024) + ' KB'}
+    const buf = new Uint8Array(got); let o = 0; for(const p of parts){buf.set(p,o);o+=p.length}
+    G = JSON.parse(new TextDecoder().decode(buf));
+    render();
+    const h = h0 ? fromHash(h0) : null; if(h) select(h, {zoom:true}); else paintSel();
+  }catch(err){ const l = $('#load'); if(l) l.textContent = 'Não foi possível carregar o mapa. Use a lista de países abaixo.' }
+})();
+}
+</script>
+</body>
+</html>
